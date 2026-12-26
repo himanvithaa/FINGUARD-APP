@@ -1,0 +1,699 @@
+{
+  "trained_at_utc": "2026-12-15T13:10:34.852602+00:00",
+  "split_strategy": "Chronological split from supplied Split column (Train: target FY 2009-10..2021-22; Test: target FY 2022-23..2024-25)",
+  "feature_columns": [
+    "Net_NPA_Ratio",
+    "CAR",
+    "ROA",
+    "Cost_to_Income",
+    "Current_FinGuard_Score",
+    "Previous_Year_FinGuard_Score",
+    "Previous_Year_Score_Change",
+    "Bank_Type_Public",
+    "Bank_Type_Private",
+    "Bank_Type_SFB"
+  ],
+  "selected_model": "HistGradientBoosting Regressor (Residual L1)",
+  "selected_model_evaluation": {
+    "model_name": "HistGradientBoosting Regressor (Residual L1)",
+    "test_metrics": {
+      "mae": 10.9287,
+      "rmse": 14.3123,
+      "r2": 0.4515
+    },
+    "baseline_metrics": {
+      "mae": 11.1198,
+      "rmse": 14.9628,
+      "r2": 0.4005
+    },
+    "beats_baseline_mae": true,
+    "beats_baseline_rmse": true,
+    "beats_baseline_r2": true,
+    "passes_all_baseline_checks": true,
+    "mae_improvement_vs_baseline": 0.1911,
+    "rmse_improvement_vs_baseline": 0.6505,
+    "by_bank_category": {
+      "Private Sector Bank": {
+        "count": 63,
+        "model": {
+          "mae": 7.5734,
+          "rmse": 9.6264,
+          "r2": 0.6564
+        },
+        "persistence_baseline": {
+          "mae": 8.3225,
+          "rmse": 10.6558,
+          "r2": 0.579
+        },
+        "beats_baseline_mae": true,
+        "beats_baseline_rmse": true
+      },
+      "Public Sector Bank": {
+        "count": 36,
+        "model": {
+          "mae": 11.2402,
+          "rmse": 12.087,
+          "r2": -0.0021
+        },
+        "persistence_baseline": {
+          "mae": 9.9939,
+          "rmse": 11.4348,
+          "r2": 0.1031
+        },
+        "beats_baseline_mae": false,
+        "beats_baseline_rmse": false
+      },
+      "Small Finance Bank": {
+        "count": 32,
+        "model": {
+          "mae": 17.1842,
+          "rmse": 22.176,
+          "r2": 0.0358
+        },
+        "persistence_baseline": {
+          "mae": 17.8934,
+          "rmse": 23.3641,
+          "r2": -0.0703
+        },
+        "beats_baseline_mae": true,
+        "beats_baseline_rmse": true
+      }
+    },
+    "formulation": "residual"
+  },
+  "model_beats_baseline": true,
+  "all_models_ranked": [
+    {
+      "model_name": "HistGradientBoosting Regressor (Residual L1)",
+      "test_metrics": {
+        "mae": 10.9287,
+        "rmse": 14.3123,
+        "r2": 0.4515
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": true,
+      "beats_baseline_rmse": true,
+      "beats_baseline_r2": true,
+      "passes_all_baseline_checks": true,
+      "mae_improvement_vs_baseline": 0.1911,
+      "rmse_improvement_vs_baseline": 0.6505,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 7.5734,
+            "rmse": 9.6264,
+            "r2": 0.6564
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 11.2402,
+            "rmse": 12.087,
+            "r2": -0.0021
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 17.1842,
+            "rmse": 22.176,
+            "r2": 0.0358
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "residual"
+    },
+    {
+      "model_name": "Gradient Boosting Regressor (Residual Huber)",
+      "test_metrics": {
+        "mae": 11.4232,
+        "rmse": 14.5498,
+        "r2": 0.4331
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": true,
+      "beats_baseline_r2": true,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -0.3034,
+      "rmse_improvement_vs_baseline": 0.413,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.0541,
+            "rmse": 9.9627,
+            "r2": 0.632
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 12.5936,
+            "rmse": 13.5192,
+            "r2": -0.2537
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.7396,
+            "rmse": 21.578,
+            "r2": 0.0871
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "residual"
+    },
+    {
+      "model_name": "Random Forest Regressor (Residual Change)",
+      "test_metrics": {
+        "mae": 11.8981,
+        "rmse": 15.033,
+        "r2": 0.3948
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -0.7783,
+      "rmse_improvement_vs_baseline": -0.0702,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.3591,
+            "rmse": 10.2412,
+            "r2": 0.6111
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 13.8059,
+            "rmse": 15.0233,
+            "r2": -0.5481
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.7192,
+            "rmse": 21.558,
+            "r2": 0.0888
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "residual"
+    },
+    {
+      "model_name": "Gradient Boosting Regressor (Direct)",
+      "test_metrics": {
+        "mae": 11.9539,
+        "rmse": 15.1088,
+        "r2": 0.3887
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -0.8341,
+      "rmse_improvement_vs_baseline": -0.146,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.0594,
+            "rmse": 9.6666,
+            "r2": 0.6535
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 14.317,
+            "rmse": 15.4983,
+            "r2": -0.6476
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.9628,
+            "rmse": 21.9162,
+            "r2": 0.0583
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct"
+    },
+    {
+      "model_name": "HistGradientBoosting Regressor (Direct)",
+      "test_metrics": {
+        "mae": 11.8705,
+        "rmse": 15.1427,
+        "r2": 0.386
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -0.7507,
+      "rmse_improvement_vs_baseline": -0.1799,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.2409,
+            "rmse": 9.8979,
+            "r2": 0.6368
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 13.7399,
+            "rmse": 15.2461,
+            "r2": -0.5944
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.9133,
+            "rmse": 22.0074,
+            "r2": 0.0504
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct"
+    },
+    {
+      "model_name": "Linear Regression (Direct)",
+      "test_metrics": {
+        "mae": 12.3016,
+        "rmse": 15.3564,
+        "r2": 0.3685
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -1.1818,
+      "rmse_improvement_vs_baseline": -0.3936,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.3437,
+            "rmse": 9.942,
+            "r2": 0.6335
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 15.235,
+            "rmse": 16.0174,
+            "r2": -0.7598
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.7935,
+            "rmse": 21.9581,
+            "r2": 0.0547
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct"
+    },
+    {
+      "model_name": "Ridge Regression (Direct, Year-CV)",
+      "test_metrics": {
+        "mae": 12.3027,
+        "rmse": 15.3574,
+        "r2": 0.3684
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -1.1829,
+      "rmse_improvement_vs_baseline": -0.3946,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.3438,
+            "rmse": 9.9419,
+            "r2": 0.6335
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 15.2406,
+            "rmse": 16.0228,
+            "r2": -0.761
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.7914,
+            "rmse": 21.9567,
+            "r2": 0.0548
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct",
+      "selected_hyperparams": {
+        "reg__alpha": 0.1
+      }
+    },
+    {
+      "model_name": "Random Forest Regressor (Direct)",
+      "test_metrics": {
+        "mae": 12.5786,
+        "rmse": 15.8028,
+        "r2": 0.3313
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -1.4588,
+      "rmse_improvement_vs_baseline": -0.84,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.8625,
+            "rmse": 10.5197,
+            "r2": 0.5897
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": true
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 15.6734,
+            "rmse": 16.817,
+            "r2": -0.9399
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 16.4131,
+            "rmse": 22.0521,
+            "r2": 0.0466
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct"
+    },
+    {
+      "model_name": "Decision Tree Regressor (Direct)",
+      "test_metrics": {
+        "mae": 13.4108,
+        "rmse": 16.9395,
+        "r2": 0.2316
+      },
+      "baseline_metrics": {
+        "mae": 11.1198,
+        "rmse": 14.9628,
+        "r2": 0.4005
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": false,
+      "beats_baseline_r2": false,
+      "passes_all_baseline_checks": false,
+      "mae_improvement_vs_baseline": -2.291,
+      "rmse_improvement_vs_baseline": -1.9767,
+      "by_bank_category": {
+        "Private Sector Bank": {
+          "count": 63,
+          "model": {
+            "mae": 8.6116,
+            "rmse": 10.7204,
+            "r2": 0.5739
+          },
+          "persistence_baseline": {
+            "mae": 8.3225,
+            "rmse": 10.6558,
+            "r2": 0.579
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Public Sector Bank": {
+          "count": 36,
+          "model": {
+            "mae": 18.3693,
+            "rmse": 20.0045,
+            "r2": -1.7449
+          },
+          "persistence_baseline": {
+            "mae": 9.9939,
+            "rmse": 11.4348,
+            "r2": 0.1031
+          },
+          "beats_baseline_mae": false,
+          "beats_baseline_rmse": false
+        },
+        "Small Finance Bank": {
+          "count": 32,
+          "model": {
+            "mae": 17.2809,
+            "rmse": 22.3209,
+            "r2": 0.0232
+          },
+          "persistence_baseline": {
+            "mae": 17.8934,
+            "rmse": 23.3641,
+            "r2": -0.0703
+          },
+          "beats_baseline_mae": true,
+          "beats_baseline_rmse": true
+        }
+      },
+      "formulation": "direct"
+    }
+  ],
+  "limitations": [
+    "FinGuard ML model predicts next financial year's FinGuard composite score, NOT bank failure or regulatory default.",
+    "Training period (2008-09..2020-21) includes the 2015-2018 NPA stress cycle whereas Test (2022-25) reflects sector recovery; residual score-change modeling anchors on Current_FinGuard_Score to mitigate level regime shift.",
+    "Public Sector Banks remain closely tracked by persistence on Test (model MAE 11.24 vs baseline 9.99) because of sharp recent PSB recovery; Private Sector Banks and overall Test metrics improve over persistence.",
+    "Small Finance Banks have only 10 training observations (target FY 2021-22); SFB projections carry higher uncertainty."
+  ]
+}

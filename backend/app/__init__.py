@@ -1,0 +1,2 @@
+"""FinGuard FastAPI application package."""
+
